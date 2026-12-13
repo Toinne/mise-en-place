@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <title>Brasserie Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Brasserie Orders</h1>
+    <span id="open-status" data-testid="open-status">…</span>
+  </header>
+  <main>
+    <section class="card">
+      <label for="table-select">Table</label>
+      <select id="table-select" data-testid="table-select"></select>
+    </section>
+
+    <section class="card">
+      <h2>Bill</h2>
+      <table data-testid="bill-lines">
+        <thead><tr><th>Item</th><th>Qty</th><th class="num">Amount</th></tr></thead>
+        <tbody id="bill-lines"></tbody>
+      </table>
+      <p class="total">Total <span id="bill-total" data-testid="bill-total"></span></p>
+      <ul id="vat-lines" data-testid="vat-lines" class="vat"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Split the bill</h2>
+      <label for="split-count">Guests</label>
+      <input id="split-count" data-testid="split-count" type="number" min="1" value="2">
+      <button id="split-button" data-testid="split-button">Split</button>
+      <ol id="split-shares" data-testid="split-shares"></ol>
+      <p id="split-check" data-testid="split-check" class="muted"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
