@@ -28,7 +28,7 @@ Pick your step and finish this sentence: *"I don't trust the agent when it…"*
 
 **Goal:** see where the agent guesses instead of reading, then give it a map so it doesn't have to.
 
-Use **Interactive** mode with **Manual permissions** on, and decline every edit.
+Use **Interactive** mode with **Manual permissions** on. Decline every edit until step 5.
 
 1. In a new chat, ask:
    > Don't change anything. Where is VAT computed for a bill, and why could a drink be charged wrongly?
@@ -38,14 +38,27 @@ Use **Interactive** mode with **Manual permissions** on, and decline every edit.
    > Show me the exact lines you based that on.
 
    Did the answer change?
-4. Ask the agent to write `docs/feature-map.md`. One entry per feature (menu, orders, bill
-   and VAT, split bill, kitchen queue, opening hours), each with:
-   - what the feature does, from a **guest's or staff member's** point of view
-   - how to reach it: page and `data-testid` selectors, or API route
-   - the source files and test files involved
-5. Check two entries yourself against the code and fix them. Save the file yourself and commit.
+4. **Install the feature-map skill.** A skill is a folder with a `SKILL.md`: instructions the
+   agent loads when a request matches its description, or when you call it with `/`.
+   Copy it from `skills/` into the folder VS Code reads:
+
+   ```bash
+   mkdir -p .github/skills
+   cp -R skills/feature-map .github/skills/
+   ```
+
+   Check that it shows up: Command Palette → **Chat: Open Customizations** → **Skills**, under
+   Workspace. Read the `SKILL.md`: what does it ask the agent to do that a plain prompt would not?
+5. In the chat, type `/feature-map`. Allow the one edit: `docs/feature-map.md`. Every entry has
+   what the feature does, how to reach it (page and `data-testid` selectors, or API route), and
+   the source and test files.
+6. Check the two entries the agent names at the end yourself, against the code. Fix them and commit.
 
 **Done when:** the feature map covers all six features and you checked two entries.
+
+**Install a skill elsewhere.** `.github/skills/<name>/` is shared with everyone who clones the
+repo. To use a skill in all your own repos, put the folder in `~/.copilot/skills/<name>/` instead
+(Customizations → Skills → **New Skill** next to **User** does the same).
 
 ---
 
