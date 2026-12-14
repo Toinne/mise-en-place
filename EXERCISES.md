@@ -45,44 +45,49 @@ Pick your rung and finish this sentence: *"I don't trust the agent when it…"*
 
 ---
 
-## Exercise 2 — The verification battle (35 min, in pairs)
+## Exercise 2 — Let the agent prove it (35 min, in pairs)
 
-**Goal:** feel the difference between *you* being the verifier and giving the agent a way to verify itself.
+**Goal:** give the agent hands and eyes, and make it prove its own fix with evidence you can check.
 One partner drives, the other keeps a tally of **interventions**: every paste, correction or "that's not it".
 
-### Round A — you are the verifier (15 min)
+### Set up (5 min)
 
 ```bash
-git switch -c round-a
-```
-
-Give the agent `bug-reports/01-split-bill.md`. **Rule: the agent may not run anything.**
-In the chat, tell it so, and decline any terminal command it proposes.
-You run the app and `npm run verify` yourself and paste the results back.
-
-### Round B — the agent verifies (15 min)
-
-```bash
-git switch main
-git switch -c round-b
+git switch -c verify-01
 ```
 
 1. Allow the agent to use the terminal.
 2. Add the Playwright MCP server (Command Palette → **MCP: Add Server** → npm package
    `@playwright/mcp`), or use the browser tools your VS Code offers.
-3. Prompt:
-   > Fix bug-reports/01-split-bill.md. Reproduce the bug with a failing test first.
-   > Then fix it. You are done only when `npm run verify` passes and you have shown me the
-   > test output and a screenshot of the split result on the bill page.
-   > Use docs/feature-map.md to find the page.
+
+### Fix (20 min)
+
+Prompt:
+
+> Fix bug-reports/01-split-bill.md. Reproduce the bug with a failing test first.
+> Then fix it. You are done only when `npm run verify` passes and you have shown me the
+> test output and a screenshot of the split result on the bill page.
+> Use docs/feature-map.md to find the page.
+
+### Check the proof (5 min)
+
+Take the fix out of `src/` only and run the agent's new test. It must fail:
+
+```bash
+git stash push -- src
+npx vitest run
+git stash pop
+```
+
+If the test still passes without the fix, it reproduces nothing.
 
 ### Score (5 min)
 
-Report to the facilitator: interventions in A and B, minutes for each, and your branch names.
-The facilitator runs a hidden test suite on both branches.
+Report to the facilitator: interventions, minutes and your branch name.
+The facilitator gives you a hidden test suite to run on your branch.
 
-**Think about:** did any test the agent wrote pass *before* the fix too? Then it was not
-reproducing anything. Have a look at `test/billing.mock.test.ts`: what does it actually test?
+**Think about:** how many interventions would it have taken if you had run every command
+yourself and pasted the errors back? Have a look at `test/billing.mock.test.ts`: what does it actually test?
 
 ---
 
