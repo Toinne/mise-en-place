@@ -46,6 +46,7 @@ public/       the bill page (index.html, app.js)
 test/         unit and API tests (Vitest), test/e2e browser tests (Playwright)
 bug-reports/  reports from the brasserie staff
 scripts/      verify.mjs
+skills/       skills to install in Exercise 1 (feature-map)
 track-a/      Session 2, Track A: build the agent inside VS Code (README and starter hooks)
 ```
 
