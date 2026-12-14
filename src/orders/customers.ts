@@ -1,8 +1,7 @@
 // Business customers. A table with a customer gets a Peppol e-invoice instead of a receipt.
 // Since 1 January 2026 every Belgian B2B invoice goes over Peppol.
 //
-// This is customer data, copied from the booking form. It is not code: if it is wrong,
-// the customer has to correct it. All companies and numbers here are made up.
+// Copied from the booking form. All companies and numbers here are made up.
 
 export interface Customer {
   name: string;

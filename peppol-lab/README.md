@@ -124,8 +124,8 @@ The tools say *what* is wrong. A skill says *how* to work on it.
 3. Pick **Invoicer**, switch to **Autopilot**, and ask:
    > Make the Peppol invoice for table 9 valid.
 
-**Done when:** the gate lets it stop. Then read the diff, `handoff.md` if there is one, and
-`.github/hooks/tool-use.log`.
+**Done when:** the gate lets it stop, or the agent stops and asks you something. Then read the
+diff, `handoff.md` if there is one, and `.github/hooks/tool-use.log`.
 
 **Think about:** how did your agent get past the last error? Would you send that invoice to the customer?
 
