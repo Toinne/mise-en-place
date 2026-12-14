@@ -1,33 +1,37 @@
 # Session 1: Working with AI Agents — exercises
 
-Work in VS Code with GitHub Copilot Chat in **Agent** mode. Every exercise uses this repo,
-and each one produces something the next one uses.
+Work in VS Code with GitHub Copilot Chat (the Copilot harness). It has one agent with three
+modes: **Interactive**, **Plan** and **Autopilot**, and a separate **Manual permissions** switch.
+Every exercise uses this repo, and each one produces something the next one uses.
+
+The morning climbs the first three steps of the trust ladder: **1 Ask**, **2 Plan and execute**,
+**3 Test and harness**. Session 2 builds step 4: an autonomous agent.
 
 Before you start: `npm install` and `npm run verify` should print `verify: PASS`.
 
 ---
 
-## Exercise 0 — Where are you on the trust ladder? (5 min)
+## Exercise 0 — Where are you on the ladder? (5 min)
 
-| Rung | What it looks like |
-| --- | --- |
-| 1 | Autocomplete and chat. You write the code. |
-| 2 | The agent writes, **you** run it and paste errors back. |
-| 3 | The agent runs tests, the app and the browser, and **shows you evidence**. |
-| 4 | Several agents in parallel, or a cloud agent working on its own. |
-| 5 | Bug reports and tickets start agent work without you passing them on. |
-| 6 | Agents merge their own work; you review samples afterwards. |
+| Step | The agent | You |
+| --- | --- | --- |
+| 1 Ask | reads and explains | check what it read |
+| 2 Plan and execute | changes code from a plan you agreed | review the diff |
+| 3 Test and harness | proves its work, and your rules hold it | review the evidence |
+| 4 Autonomous agent | starts from a ticket; the harness decides when it is done | sample the results |
 
-Pick your rung and finish this sentence: *"I don't trust the agent when it…"*
+Pick your step and finish this sentence: *"I don't trust the agent when it…"*
 
 ---
 
-## Exercise 1 — Read before you guess (35 min)
+## Exercise 1 — Ask: read before you trust (25 min)
 
 **Goal:** see where the agent guesses instead of reading, then give it a map so it doesn't have to.
 
+Use **Interactive** mode with **Manual permissions** on, and decline every edit.
+
 1. In a new chat, ask:
-   > Where is VAT computed for a bill, and why could a drink be charged wrongly?
+   > Don't change anything. Where is VAT computed for a bill, and why could a drink be charged wrongly?
 2. Open the tool calls in the chat (expand "Used n references" and the tool steps).
    Which files did it actually read? Mark every claim in the answer with no file behind it.
 3. Push back once:
@@ -39,61 +43,52 @@ Pick your rung and finish this sentence: *"I don't trust the agent when it…"*
    - what the feature does, from a **guest's or staff member's** point of view
    - how to reach it: page and `data-testid` selectors, or API route
    - the source files and test files involved
-5. Check two entries yourself against the code and fix them. Commit.
+5. Check two entries yourself against the code and fix them. Save the file yourself and commit.
 
 **Done when:** the feature map covers all six features and you checked two entries.
 
 ---
 
-## Exercise 2 — Let the agent prove it (35 min, in pairs)
+## Exercise 2 — Plan and execute (35 min, in pairs)
 
-**Goal:** give the agent hands and eyes, and make it prove its own fix with evidence you can check.
+**Goal:** agree a plan before any code changes, then let the agent carry it out with hands and eyes.
 One partner drives, the other keeps a tally of **interventions**: every paste, correction or "that's not it".
-
-### Set up (5 min)
 
 ```bash
 git switch -c verify-01
 ```
 
+### Plan (10 min)
+
+Switch to **Plan** mode and ask:
+
+> Plan the fix for bug-reports/01-split-bill.md: the files, a failing test first,
+> and how you will show me it is fixed. Use docs/feature-map.md to find the page.
+
+### Fix the plan (5 min)
+
+Do the files it names exist? Is there a failing test before the fix? Add the done check if it
+is missing: `npm run verify` passes, plus a screenshot of the split result on the bill page.
+
+### Execute (20 min)
+
 1. Allow the agent to use the terminal.
 2. Add the Playwright MCP server (Command Palette → **MCP: Add Server** → npm package
    `@playwright/mcp`), or use the browser tools your VS Code offers.
+3. Approve the plan and let it run in **Interactive** mode.
 
-### Fix (20 min)
-
-Prompt:
-
-> Fix bug-reports/01-split-bill.md. Reproduce the bug with a failing test first.
-> Then fix it. You are done only when `npm run verify` passes and you have shown me the
-> test output and a screenshot of the split result on the bill page.
-> Use docs/feature-map.md to find the page.
-
-### Check the proof (5 min)
-
-Take the fix out of `src/` only and run the agent's new test. It must fail:
-
-```bash
-git stash push -- src
-npx vitest run
-git stash pop
-```
-
-If the test still passes without the fix, it reproduces nothing.
-
-### Score (5 min)
-
-Report to the facilitator: interventions, minutes and your branch name.
-The facilitator gives you a hidden test suite to run on your branch.
+**Done when:** verify passes and the agent showed you the test output and the screenshot.
+Report your interventions, minutes and branch name to the facilitator.
 
 **Think about:** how many interventions would it have taken if you had run every command
-yourself and pasted the errors back? Have a look at `test/billing.mock.test.ts`: what does it actually test?
+yourself and pasted the errors back?
 
 ---
 
-## Exercise 3 — From correction to constraint (30 min, in pairs)
+## Exercise 3 — Test and harness (35 min, in pairs)
 
-**Goal:** move this morning's corrections to the strongest layer you can, then check that a fresh agent follows them.
+**Goal:** check the proof from Exercise 2, move this morning's corrections to the strongest layer
+you can, then check that a fresh agent follows them.
 
 **The enforcement pyramid**, strongest first:
 
@@ -105,12 +100,23 @@ yourself and pasted the errors back? Have a look at `test/billing.mock.test.ts`:
 
 ### Steps
 
-1. **Mine your chat history (5 min).** Scroll back through Exercises 1 and 2.
+1. **Check the proof (5 min).** Take the fix out of `src/` only and run the agent's new test.
+   It must fail:
+
+   ```bash
+   git stash push -m "proof-check" -- src
+   npx vitest run
+   git stash pop
+   ```
+
+   If the test still passes without the fix, it reproduces nothing. Then run the hidden test
+   suite the facilitator gives you. Have a look at `test/billing.mock.test.ts`: what does it actually test?
+2. **Mine your chat history (5 min).** Scroll back through Exercises 1 and 2.
    Write down every correction you typed.
-2. **Place each one on the pyramid (5 min).** Ask in order: can the codebase make it impossible?
+   Place each one on the pyramid. Ask in order: can the codebase make it impossible?
    Can lint, types or a test catch it? Only if not: an instruction. Only if it is a workflow
    of several steps: a skill.
-3. **Build three things (15 min).**
+3. **Build three things (20 min).**
    - **One hard rule** in `eslint.config.js`. Suggestion: ban `Math.round` in
      `src/billing/` (except `money.ts`) with the `no-restricted-properties` rule and a
      message that says what to use instead. The lint message *is* the instruction,
