@@ -1,0 +1,7 @@
+{
+  // EXERCISES.md is the participants' worksheet. Keep it out of search, so Copilot's
+  // search tools don't read the lab steps and work from them instead of from the code.
+  "search.exclude": {
+    "EXERCISES.md": true
+  }
+}
