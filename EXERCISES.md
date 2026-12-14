@@ -100,13 +100,13 @@ you can, then check that a fresh agent follows them.
 
 ### Steps
 
-1. **Check the proof (5 min).** Take the fix out of `src/` only and run the agent's new test.
-   It must fail:
+1. **Check the proof (5 min).** Commit the fix on `verify-01`. Then put back the old `src/`
+   from `main`, keep the agent's new test, and run the tests. They must fail:
 
    ```bash
-   git stash push -m "proof-check" -- src
+   git checkout main -- src
    npx vitest run
-   git stash pop
+   git checkout HEAD -- src
    ```
 
    If the test still passes without the fix, it reproduces nothing. Then run the hidden test
