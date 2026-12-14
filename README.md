@@ -37,7 +37,7 @@ set `PW_CHANNEL=chrome` (PowerShell: `$env:PW_CHANNEL="chrome"`).
 ```
 src/
   menu/       menu data and lookup
-  orders/     table orders (in memory, tables 4 and 7 are seeded)
+  orders/     table orders (in memory, tables 4 and 7 are seeded; table 12 is the takeaway counter)
   billing/    bill, VAT and split bill; money.ts is the only place that rounds
   kitchen/    kitchen ticket queue
   hours/      opening hours
