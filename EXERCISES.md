@@ -40,11 +40,11 @@ Use **Interactive** mode with **Manual permissions** on. Decline every edit unti
    Did the answer change?
 4. **Install the feature-map skill.** A skill is a folder with a `SKILL.md`: instructions the
    agent loads when a request matches its description, or when you call it with `/`.
-   Copy it from `skills/` into the folder VS Code reads:
+   It is not in your branch yet, so it could not influence steps 1 to 3. Fetch it from the
+   `skills` branch straight into the folder VS Code reads:
 
    ```bash
-   mkdir -p .github/skills
-   cp -R skills/feature-map .github/skills/
+   git checkout origin/skills -- .github/skills/feature-map
    ```
 
    Check that it shows up: Command Palette → **Chat: Open Customizations** → **Skills**, under
