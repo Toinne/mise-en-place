@@ -9,7 +9,8 @@ Everything runs in this repo. The starter scripts are in `track-a/hooks/`: copy 
 
 ## Before you start (5 min)
 
-1. Open this repo folder in VS Code and select the **Copilot** harness in chat.
+1. `git switch session-2-start` (it has this morning's feature map, lint rule and verify skill).
+   Open this repo folder in VS Code and select the **Copilot** harness in chat.
 2. **Trust the folder.** If you see the *Restricted Mode* banner, click **Manage → Trust**.
    Hooks never run in an untrusted folder. The Hooks page shows a *Won't run* badge when that happens.
 3. `npm install` and `npm run verify` should print `verify: PASS`.
