@@ -53,7 +53,7 @@ bug-reports/  reports from the brasserie staff
 scripts/      verify.mjs, peppol-check.mjs, render-invoice.ts
 validator/    the Peppol validator core (official rules, run in Node)
 mcp/          the Peppol MCP server
-peppol-lab/   Session 2: the handout and starter hooks
+peppol-lab/   Session 2: starter hooks (the exercises are in EXERCISES.md)
 ```
 
 ## House rules
