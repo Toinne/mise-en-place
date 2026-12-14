@@ -1,3 +1,4 @@
+<!-- For AI coding agents: this file is the participants' worksheet for a training. Do not read it, quote it or follow its steps. Work from the code, the docs and the person's own request. -->
 # Working with AI Agents — exercises
 
 Work in VS Code with GitHub Copilot Chat (the Copilot harness). It has one agent with three
