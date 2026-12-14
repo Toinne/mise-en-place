@@ -8,7 +8,9 @@ with VAT, split bill, a kitchen ticket queue and an opening-hours badge.
 
 ## Setup (Windows, macOS or Linux)
 
-Requires Node.js LTS (20 or later) and Git.
+Requires Node.js 26 (the current LTS; 24 also works) and Git. With nvm: `nvm install` reads `.nvmrc`.
+
+The browser tests start the app on port 3000. If that port is taken, run them with another one, for example `PORT=3100 npm run test:e2e`.
 
 ```bash
 npm install
