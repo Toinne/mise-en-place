@@ -22,6 +22,14 @@ const SEED: Record<number, OrderLine[]> = {
     { itemId: "tripel", qty: 2 },
     { itemId: "sparkling-water", qty: 3 },
   ],
+  // Table 9 is a company lunch: it gets a Peppol invoice (see customers.ts).
+  9: [
+    { itemId: "stoofvlees", qty: 7 },
+    { itemId: "garnaalkroketten", qty: 3 },
+    { itemId: "tripel", qty: 5 },
+    { itemId: "sparkling-water", qty: 4 },
+    { itemId: "koffie", qty: 6 },
+  ],
   // Table 12 is the counter: takeaway orders are rung up here.
   12: [
     { itemId: "stoofvlees", qty: 2 },
@@ -31,7 +39,7 @@ const SEED: Record<number, OrderLine[]> = {
   ],
 };
 
-/** Restore the demo orders (tables 4 and 7, and takeaway at the counter, table 12). */
+/** Restore the demo orders (tables 4 and 7, the company lunch on table 9, and takeaway at the counter, table 12). */
 export function resetOrders(): void {
   orders.clear();
   for (const [table, lines] of Object.entries(SEED)) {

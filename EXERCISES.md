@@ -5,7 +5,8 @@ modes: **Interactive**, **Plan** and **Autopilot**, and a separate **Manual perm
 Every exercise uses this repo, and each one produces something the next one uses.
 
 The morning climbs the first three steps of the trust ladder: **1 Ask**, **2 Plan and execute**,
-**3 Test and harness**. Session 2 builds step 4: an autonomous agent.
+**3 Test and harness**. Session 2 builds step 4: an autonomous agent that sends valid Peppol
+invoices. Its handout is `peppol-lab/README.md` on the `session-2-start` branch.
 
 Before you start: `npm install` and `npm run verify` should print `verify: PASS`.
 

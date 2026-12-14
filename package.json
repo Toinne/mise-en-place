@@ -15,10 +15,16 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "verify": "node scripts/verify.mjs",
-    "verify:all": "node scripts/verify.mjs --e2e"
+    "verify:all": "node scripts/verify.mjs --e2e",
+    "peppol:update": "node validator/update.mjs",
+    "peppol:check": "node scripts/peppol-check.mjs",
+    "peppol:mcp": "node mcp/peppol-server.mjs"
   },
   "dependencies": {
-    "express": "^4.22.3"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^4.22.3",
+    "saxon-js": "^2.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -32,6 +38,7 @@
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "xslt3": "^2.7.0"
   }
 }

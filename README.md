@@ -2,7 +2,8 @@
 
 The lab app for the **Working with AI Agents** and **Building AI Agents** training.
 A small Node.js + TypeScript app for a Belgian brasserie: menu, table orders, the bill
-with VAT, split bill, a kitchen ticket queue and an opening-hours badge.
+with VAT, split bill, a kitchen ticket queue, an opening-hours badge and a Peppol e-invoice
+export for business customers.
 
 > The app has known bugs on purpose. Their reports are in `bug-reports/`.
 
@@ -31,22 +32,28 @@ set `PW_CHANNEL=chrome` (PowerShell: `$env:PW_CHANNEL="chrome"`).
 | `npm run verify:all` | The same, plus the browser tests |
 | `npm test` | Unit tests only (Vitest) |
 | `npm run test:e2e` | Browser tests only (Playwright) |
+| `npm run peppol:update` | Download the official Peppol BIS Billing 3.0 rules from docs.peppol.eu and compile them |
+| `npm run peppol:check` | Validate the Peppol invoice of every business customer, with a short summary |
 
 ## Layout
 
 ```
 src/
   menu/       menu data and lookup
-  orders/     table orders (in memory, tables 4 and 7 are seeded; table 12 is the takeaway counter)
+  orders/     table orders (in memory, tables 4 and 7 are seeded; table 9 is a company lunch; table 12 is the takeaway counter)
+              and customers.ts, the business customers
   billing/    bill, VAT and split bill; money.ts is the only place that rounds
+  invoicing/  Peppol e-invoice export (UBL) for business customers
   kitchen/    kitchen ticket queue
   hours/      opening hours
   utils.ts    shared helpers
 public/       the bill page (index.html, app.js)
 test/         unit and API tests (Vitest), test/e2e browser tests (Playwright)
 bug-reports/  reports from the brasserie staff
-scripts/      verify.mjs
-track-a/      Session 2, Track A: build the agent inside VS Code (README and starter hooks)
+scripts/      verify.mjs, peppol-check.mjs, render-invoice.ts
+validator/    the Peppol validator core (official rules, run in Node)
+mcp/          the Peppol MCP server
+peppol-lab/   Session 2: the handout and starter hooks
 ```
 
 ## House rules

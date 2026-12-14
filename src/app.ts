@@ -5,6 +5,7 @@ import { menuRouter } from "./menu/menu.routes.js";
 import { ordersRouter } from "./orders/orders.routes.js";
 import { billingRouter } from "./billing/billing.routes.js";
 import { kitchenRouter } from "./kitchen/kitchen.routes.js";
+import { invoiceRouter } from "./invoicing/invoice.routes.js";
 import { isOpen } from "./hours/openingHours.js";
 
 const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
@@ -25,5 +26,6 @@ export function createApp() {
   app.use(ordersRouter);
   app.use(billingRouter);
   app.use(kitchenRouter);
+  app.use(invoiceRouter);
   return app;
 }

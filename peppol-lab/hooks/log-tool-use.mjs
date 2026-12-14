@@ -1,4 +1,4 @@
-// Lab 1: log every tool call Benny makes. Prints {}: no permission decision.
+// Lab 3: log every tool call the agent makes. Prints {}: no permission decision.
 import fs from 'node:fs';
 import path from 'node:path';
 

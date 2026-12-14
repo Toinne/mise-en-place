@@ -3,7 +3,7 @@
 How to reach every feature of Brasserie Orders, from the user's point of view.
 Read this before searching the code. Keep it up to date when you add or move a feature.
 
-The app runs on http://localhost:3000 (`npm start`). Tables 4 and 7 have seeded orders.
+The app runs on http://localhost:3000 (`npm start`). Tables 4, 7, 9 (company lunch) and 12 (takeaway) have seeded orders.
 
 ## Bill page (`/`)
 
@@ -58,3 +58,9 @@ The only page. Staff pick a table and see its bill.
 - **Reach:** badge on the bill page; `GET /api/status`.
 - **Code:** `src/hours/openingHours.ts`.
 - **Tests:** none yet. To reproduce time-zone problems, set `process.env.TZ` in a test.
+
+### Peppol e-invoice
+- **What:** a UBL invoice (Peppol BIS Billing 3.0) for tables with a business customer; table 9 is the seeded company lunch.
+- **Reach:** `GET /api/tables/9/invoice.xml`; `npm run peppol:check`; the `peppol` MCP server (`mcp/peppol-server.mjs`).
+- **Code:** `src/invoicing/ubl.ts`, `src/invoicing/invoice.ts`, `src/invoicing/invoice.routes.ts`, `src/orders/customers.ts`; validator in `validator/`.
+- **Tests:** `test/invoice.test.ts`.

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "peppol": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcp/peppol-server.mjs"]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Lab 2: Benny may only write under src/ and test/.
+// Lab 3: the invoicer may only change the invoice export, add tests, and write a hand-off note.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -9,11 +9,12 @@ if (!writeTools.includes(event.toolName)) {
   process.exit(0);
 }
 
-// The file Benny wants to write, relative to the repo root, for example "src/billing/bill.ts".
+// The file the agent wants to write, relative to the repo root, for example "src/invoicing/ubl.ts".
 const target = path.relative(event.cwd, path.resolve(event.cwd, event.toolArgs?.path ?? ''));
 const relative = target.split(path.sep).join('/');
 
-// TODO: if `relative` is outside src/ and test/, deny it, with a reason Benny can read:
+// TODO: allow only src/invoicing/, test/ and the file handoff.md. Deny everything else
+// (the validator, the MCP server, customer data, the hooks themselves), with a reason the agent can read:
 // process.stdout.write(JSON.stringify({ permissionDecision: 'deny', permissionDecisionReason: '...' }));
 console.error(`guard-paths: ${relative} allowed (no rule yet)`);
 process.stdout.write('{}');
